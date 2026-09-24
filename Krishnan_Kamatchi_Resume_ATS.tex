@@ -1,0 +1,251 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[a4paper,top=0.55in,bottom=0.55in,left=0.62in,right=0.62in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\usepackage{xcolor}
+
+\renewcommand{\familydefault}{\sfdefault}
+\linespread{1.045}
+
+% ============================================================
+% Colors
+% ============================================================
+\definecolor{ResumeNavy}{HTML}{1F3A5F}
+\definecolor{HeaderBg}{HTML}{F5F7FA}
+\definecolor{ResumeText}{HTML}{222222}
+\definecolor{RuleGray}{HTML}{D9DEE5}
+\color{ResumeText}
+
+% ============================================================
+% ATS / PDF text extraction
+% ============================================================
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\setlist[itemize]{
+  leftmargin=1.25em, labelsep=0.45em, itemsep=2.4pt,
+  topsep=3pt, parsep=0pt, partopsep=0pt
+}
+
+\titleformat{\section}
+  {\fontsize{12.3}{14.5}\selectfont\color{ResumeNavy}\bfseries}
+  {}{0pt}{}
+  [\color{RuleGray}\vspace{2.5pt}\titlerule]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+
+% ============================================================
+% Helper commands
+% ============================================================
+
+% Role: title, dates, company, location
+\newcommand{\resumeRole}[4]{%
+  \noindent
+  {\fontsize{10.6}{12.6}\selectfont\bfseries #1}\hfill
+  {\fontsize{9.8}{11.8}\selectfont #2}\par
+  \vspace{1.5pt}%
+  {\fontsize{9.8}{11.8}\selectfont\itshape #3}\hfill
+  {\fontsize{9.8}{11.8}\selectfont\itshape #4}\par
+  \vspace{2pt}%
+}
+
+% Products line under a role
+\newcommand{\products}[1]{%
+  {\fontsize{9.6}{11.5}\selectfont\color{ResumeNavy} #1}\par
+}
+
+% Group label inside a role (breaks up long roles)
+\newcommand{\workGroup}[1]{%
+  \par\addvspace{5pt}%
+  {\fontsize{9.8}{11.8}\selectfont\bfseries\color{ResumeNavy} #1}\par
+}
+
+\newcommand{\roleGap}{\par\vspace{8pt}}
+
+% Project: name, stack
+\newcommand{\projectHeading}[2]{%
+  \par\addvspace{5pt}%
+  \textbf{#1}\hfill
+  {\fontsize{9.5}{11.2}\selectfont\textit{#2}}\par
+}
+
+% Skill row
+\newcommand{\skill}[2]{%
+  \textbf{#1:}\enspace #2\par\vspace{3pt}%
+}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ---------------- Header ----------------
+\begingroup
+\setlength{\fboxsep}{11pt}
+\noindent
+\colorbox{HeaderBg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \centering
+    {\fontsize{18.5}{21.5}\selectfont\color{ResumeNavy}\bfseries KRISHNAN KAMATCHI}\\[3pt]
+    {\fontsize{11.7}{14}\selectfont Senior Software Engineer}\\[7pt]
+    {\fontsize{8.8}{11.2}\selectfont
+      \href{mailto:krishna.dev.hub@gmail.com}{krishna.dev.hub@gmail.com}
+      \;|\; \href{tel:+919597538052}{+91 95975-38052}
+      \;|\; Chennai, India
+      \\[4.5pt]
+      \href{https://krishnankamatchi.dev/}{krishnankamatchi.dev}
+      \;|\; \href{https://github.com/KrishnanKamatchi}{github.com/KrishnanKamatchi}
+      \;|\; \href{https://linkedin.com/in/krishnankamatchi}{linkedin.com/in/krishnankamatchi}
+      \;|\; \href{https://dev.to/krishnankamatchi}{dev.to/krishnankamatchi}
+    }
+  }%
+}
+\endgroup
+
+\vspace{4pt}
+
+% ---------------- Summary ----------------
+\section{Summary}
+
+Senior Software Engineer with nearly 5 years of experience building production systems in TypeScript and Rust across web, backend, mobile, desktop, and TV environments. Experienced in end-to-end product ownership, from system architecture and AI integration to cloud and edge delivery. Strong in performance optimization, security, and production debugging across application, edge, and infrastructure layers.
+
+% ---------------- Skills ----------------
+\section{Technical Skills}
+
+\skill{Languages}{TypeScript, JavaScript, Rust, SQL, PHP, Dart}
+\skill{Frontend}{Next.js (App Router, SSG, ISR), React, Angular, TanStack Query, Zustand, Tailwind CSS, PWA, Capacitor}
+\skill{Backend}{Node.js, Hono, NestJS, Express, Bun, ElysiaJS, Actix Web (Rust), REST APIs, WebSockets, Server-Sent Events}
+\skill{Databases}{PostgreSQL (pgvector, pg\_trgm), MySQL, Redis, SQLite, Drizzle ORM, SeaORM, SQLx}
+\skill{AI / LLM}{Agentic tool-use pipelines, multi-model escalation, structured outputs (Zod), \mbox{retrieval-augmented} few-shot prompting, LLM-as-judge, golden-set evals, prompt-injection guardrails, inference cost controls}
+\skill{Cloud \& Edge}{AWS (ECS Fargate, ECR, ALB, EC2, RDS, S3, ElastiCache), Akamai, Cloudflare, Docker, Linux}
+\skill{CI/CD \& Testing}{GitHub Actions, Jenkins, Vitest, Playwright}
+\skill{Observability}{Grafana, Loki, CloudWatch, SigNoz, Clinic.js}
+\skill{Security}{OWASP Top 10, VAPT, secure code auditing, WAF rules, bot mitigation, IP reputation filtering, distributed rate limiting and throttling, secrets management}
+\skill{Platforms}{Electron (Windows, Linux, Raspberry Pi), Flutter, EnactJS (LG webOS, Samsung Tizen)}
+
+% ---------------- Experience ----------------
+\section{Professional Experience}
+
+\resumeRole{Senior Software Engineer}{Dec 2025 -- Present}{Matrimony.com Limited}{Chennai}
+\products{Mandap.com \;|\; WeddingBazaar (CRM) \;|\; WedAssist.com \;|\; WeddingGiftBox.com}
+
+\workGroup{Platform and architecture}
+\begin{itemize}
+  \item Built Mandap.com's current platform from the ground up: venue discovery across
+  \textbf{40,000+ listings} on Next.js and React, backed by a Hono and PostgreSQL service.
+  \item Structured the frontend as a four-layer \textbf{hexagonal (ports-and-adapters)
+  architecture} with Zod contracts at every API boundary, so APIs and infrastructure change
+  without touching UI code.
+  \item Upgraded \textbf{Next.js 14 to 16 with React 19}; shipped iOS and Android apps from the
+  same codebase via Capacitor.
+  \item Moved the team to \textbf{trunk-based development} with feature flags and GitHub Actions CI/CD (parallel lint and type-check gates, tests, Docker images to AWS ECR), so unfinished work merges continuously without blocking production releases.
+  \item Migrated WhatsApp notifications from Sinch to Qikchat, rebuilding template delivery and
+  status webhooks.
+\end{itemize}
+
+\workGroup{Cloud migration and edge delivery}
+\begin{itemize}
+  \item Led the frontend of the move off a legacy stack (production in SVN, hand-copied releases,
+  downtime windows) to containers on \textbf{AWS ECS Fargate} behind ALB and \textbf{Akamai},
+  preserving URLs, redirects, and metadata on an SEO-dependent site.
+  \item Diagnosed a post-launch origin overload that looked like a bot attack: container memory
+  rose from about 200 MB to over 2 GiB because a short Akamai TTL compounded aggressive ISR
+  revalidation. Found by correlating Akamai, ALB, Loki, and CloudWatch data in Grafana, then
+  retuned both layers to bring memory back to baseline.
+  \item Fixed city personalization fragmenting the CDN cache using Akamai cookie rules, SSG with ISR for the top 10 cities, and a prebuilt generic page for all others, \textbf{cutting homepage origin hits by over 75\%}.
+\end{itemize}
+\roleGap
+\workGroup{Manvia -- AI natural-language venue search}
+\begin{itemize}
+  \item Built Manvia on the Vercel AI SDK and Groq: a tool-calling loop that turns free-text
+  queries into structured search filters, resolving cities, localities, and Tamil/Hindi terms
+  against live data via pg\_trgm, escalating from a 20B to a 120B model under a shared latency
+  budget.
+ \item Cut third-party LLM spend from \textbf{20K to under 1K per month} (over 95\%) with a four-tier cache (in-process LRU, Redis, pgvector semantic match, then the model), invalidated automatically when the prompt or pipeline changes.
+  \item Found and fixed a rate-limiter race that let \textbf{55 of 55} concurrent requests
+  through; replaced it with atomic per-IP, per-session, and global daily limits.
+  \item Blocked SQL, script, and prompt injection before any cache or model call, and removed a
+  committed fallback secret from internal service-to-service auth.
+  \item Built a golden-query eval harness with a 90\% accuracy bar and zero-regression gate.
+\end{itemize}
+
+\roleGap
+
+\resumeRole{Senior Software Developer}{Aug 2024 -- Nov 2025}{Impelox Tech Pvt Ltd}{Chennai}
+\products{Aura Insure Tech}
+
+\begin{itemize}
+  \item Led feature development on Aura, an insurance management platform (Angular, NestJS,
+  TypeScript, MySQL) covering quote generation, underwriting, and policy workflows, with
+  hierarchical access control across internal teams, brokers, and partners.
+  \item Upgraded the frontend from \textbf{Angular 13 to Angular 19}, working through six major
+  versions of breaking changes in a live product.
+  \item Built a rule-driven underwriting engine that evaluates validations, loadings, and
+  discounts from JSON rule sets at runtime, so policy changes ship without code changes.
+\end{itemize}
+
+\roleGap
+
+\resumeRole{Software Engineer}{Nov 2021 -- Aug 2024}{Shrav Infotech}{Chennai}
+\products{GreatCollections \;|\; Hyzign \;|\; VisionApp}
+
+\begin{itemize}
+  \item Engineered proxy bidding, multi-bidding, consecutive coin lot listings, and advanced
+  search APIs (PHP, MySQL, Memcached) for \textbf{GreatCollections}, one of the world's top five
+  coin auction platforms.
+  \item Worked on transactions, secure payment workflows, and buyer notifications for live auctions.
+  \item Built core modules of \textbf{Hyzign}, a commercial digital signage product for Windows,
+  Linux, Android, Tizen, and webOS, in Node.js, Electron, and React with Rust services.
+  \item Designed delta-tracked content sync that pushes only changed assets to screens, with
+  real-time TV-to-web sync over Server-Sent Events and WebSockets, and headless TV apps for LG
+  webOS and Samsung Tizen in EnactJS.
+  \item Contributed to VisionApp, a Flutter and TensorFlow Lite app for offline image recognition.
+\end{itemize}
+
+% ---------------- Projects ----------------
+\section{Personal Projects}
+
+\projectHeading{Hydra -- Signage Engine}{Rust, Actix Web, SeaORM, PostgreSQL, Redis}
+\begin{itemize}
+  \item Private signage engine written from scratch in Rust, targeting
+  Linux, Windows, Android, iOS, Tizen, webOS, and Raspbian (ARM) from one core.
+  \item Actix Web API with WebSocket actors for live screen control, SeaORM/SQLx over PostgreSQL
+  or SQLite, \mbox{Redis-backed} sessions, Prometheus metrics, and OpenAPI docs.
+\end{itemize}
+
+\projectHeading{Homelab}{Radxa Rock 5C, Docker, Cloudflare Tunnel}
+\begin{itemize}
+  \item ARM server running Hydra and the backend for Symbiote, my Flutter tracking app, behind
+  Cloudflare tunnels, a reverse proxy, segmented subnets, and a container sandbox.
+\end{itemize}
+
+% ---------------- Writing ----------------
+\section{Writing}
+
+\href{https://dev.to/krishnankamatchi/we-migrated-6-years-of-legacy-code-production-chose-violence-3dni}%
+{\textbf{We Migrated 6 Years of Legacy Code. Production Chose Violence.}} \hfill
+{\fontsize{9.5}{11.2}\selectfont\textit{dev.to, Sep 2026}}\par
+
+% ---------------- Education & Certifications ----------------
+\section{Education \& Certifications}
+
+\textbf{B.E. Mechanical Engineering}, Excel Engineering College \;|\; CGPA: 8.20 \hfill 2017 -- 2021\par
+\vspace{4pt}
+Certified webOS Developer -- LG Headquarters, Bangalore\par
+\vspace{2pt}
+HackerRank Certified Node.js Developer -- Event-Driven Architecture and Concurrency\par
+\vspace{2pt}
+CodeSignal Certified JavaScript Developer\par
+
+\end{document}
